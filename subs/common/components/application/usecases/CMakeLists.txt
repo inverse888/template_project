@@ -1,0 +1,20 @@
+ca_add_library(application_usecases
+    SOURCES
+        personinput.cpp
+        createpersondatausecase.cpp
+        readpersondatausecase.cpp
+        updatepersondatausecase.cpp
+        deletepersondatausecase.cpp
+    HEADERS
+        personinput.h
+        createpersondatausecase.h
+        readpersondatausecase.h
+        updatepersondatausecase.h
+        deletepersondatausecase.h
+    DEPS
+        application_interfaces
+        application_ports
+        domain
+)
+
+scan_current_dir()

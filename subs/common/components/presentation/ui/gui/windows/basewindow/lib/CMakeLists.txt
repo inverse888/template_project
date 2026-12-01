@@ -1,0 +1,10 @@
+ca_add_library(basewindow_lib
+    SOURCES
+        basewindow.cpp
+    HEADERS
+        basewindow.h
+    UI
+        basewindow.ui
+    DEPS
+        QtLib
+)
