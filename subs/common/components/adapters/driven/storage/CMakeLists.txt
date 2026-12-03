@@ -1,8 +1,8 @@
 ca_add_library(storage_adapters
     SOURCES
-        iofileadapter.cpp
+        io_file_adapter.cpp
     HEADERS
-        iofileadapter.h
+        io_file_adapter.h
     DEPS
         application_ports
     PRIVATE_DEPS

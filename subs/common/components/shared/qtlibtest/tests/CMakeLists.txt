@@ -23,9 +23,9 @@ foreach(_dependency QtLib Qt${QT_VERSION_MAJOR}::Test)
     endif()
 endforeach()
 
-ca_add_test(tst_qtlibtest_check_one
+ca_add_test(tst_qt_lib_test
     SOURCES
-        tst_qtlibtest.cpp
+        tst_qt_lib_test.cpp
     DEFINITIONS
         EXPECTED_QT_MAJOR=${QT_VERSION_MAJOR}
 )

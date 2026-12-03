@@ -1,6 +1,6 @@
-ca_add_test(tst_usecases_check_one
+ca_add_test(tst_use_cases
     SOURCES
-        tst_usecases.cpp
+        tst_use_cases.cpp
     DEPS
         application_usecases
 )

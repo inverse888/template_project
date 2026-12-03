@@ -1,8 +1,8 @@
 ca_add_library(person_controller
     SOURCES
-        personcontroller.cpp
+        person_controller.cpp
     HEADERS
-        personcontroller.h
+        person_controller.h
     DEPS
         application_interfaces
         QtLib

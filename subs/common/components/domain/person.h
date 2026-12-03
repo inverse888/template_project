@@ -1,5 +1,5 @@
-#ifndef DOMAIN_PERSON_H
-#define DOMAIN_PERSON_H
+#ifndef PERSON_H
+#define PERSON_H
 
 #include <string>
 
@@ -32,4 +32,4 @@ bool isValidEmail(const std::string &email);
 
 } // namespace domain
 
-#endif // DOMAIN_PERSON_H
+#endif // PERSON_H

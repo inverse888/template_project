@@ -1,6 +1,6 @@
-ca_add_test(tst_iofileadapter_check_one
+ca_add_test(tst_io_file_adapter
     SOURCES
-        tst_iofileadapter.cpp
+        tst_io_file_adapter.cpp
     DEPS
         storage_adapters
 )

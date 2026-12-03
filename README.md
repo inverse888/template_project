@@ -13,7 +13,7 @@ ctest
 
 ## CMake-функции
 
-Цели создаются функциями из `cmake/modules/CleanArchitecture.cmake`:
+Цели создаются функциями из `cmake/modules/CAAdd*.cmake` (подключаются через `CleanArchitecture.cmake`):
 `ca_add_library`, `ca_add_interface`, `ca_add_executable`, `ca_add_test`.
 
 ```

@@ -13,9 +13,8 @@ and the ``help_project`` target.
 
   Adds every subfolder of the current source directory that has its own
   ``CMakeLists.txt`` with ``add_subdirectory()``. ``tests`` folders are
-  added only when ``BUILD_TESTING`` is ``ON``. Every added folder is printed
-  as ``-- scan_current_dir: <path from the project root>``. New folders are
-  picked up on the next CMake configure.
+  added only when ``BUILD_TESTING`` is ``ON``. New folders are picked up on
+  the next CMake configure.
 
 .. cmake:command:: help_add_target
 
@@ -54,8 +53,6 @@ function(scan_current_dir)
             if(_name STREQUAL "tests" AND NOT BUILD_TESTING)
                 continue()
             endif()
-            file(RELATIVE_PATH _shown "${CMAKE_SOURCE_DIR}" "${_child}")
-            message(STATUS "scan_current_dir: ${_shown}")
             add_subdirectory("${_child}")
         endif()
     endforeach()

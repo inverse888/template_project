@@ -1,6 +1,6 @@
 ca_add_interface(application_ports
     HEADERS
-        ipersonstorageport.h
+        i_person_storage_port.h
     DEPS
         application_dto
 )

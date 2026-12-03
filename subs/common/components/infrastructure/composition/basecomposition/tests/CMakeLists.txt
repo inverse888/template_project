@@ -1,6 +1,6 @@
-ca_add_test(tst_basecomposition_check_one
+ca_add_test(tst_base_composition
     SOURCES
-        tst_basecomposition.cpp
+        tst_base_composition.cpp
     DEPS
         basecomposition_lib
 )

@@ -1,6 +1,6 @@
-ca_add_test(tst_basewindow_check_one
+ca_add_test(tst_base_window
     SOURCES
-        tst_basewindow.cpp
+        tst_base_window.cpp
     DEPS
         basewindow_lib
 )

@@ -15,7 +15,7 @@
       ^
     presentation    BaseWindow (окно), BaseCoordinator (окно <-> контроллер)
       ^
-    infrastructure  bootstrap (BaseBootstrap: запуск), composition (BaseComposition: сборка объектов)
+    infrastructure  bootstrap (BaseBootstrap: запуск; app/main.cpp — точка входа каждого приложения), composition (BaseComposition: сборка объектов)
     shared          QtLib (Qt::Widgets + Qt::Core) и QtLibTest (QtLib + Qt::Test):
                     CMake-библиотеки доступа к Qt для остальных слоёв
 

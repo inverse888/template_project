@@ -3,7 +3,7 @@
 #include <QLabel>
 #include <QPushButton>
 
-#include "basewindow.h"
+#include "base_window.h"
 #include "themes.h"
 
 using namespace presentation::themes;
@@ -54,6 +54,7 @@ void TestThemes::saveButtonIsPaintedWithTheAccent()
     QFETCH(QString, subproject);
     apply(*qApp, subproject);
     BaseWindow window;
+    window.init();
     window.show();
     QVERIFY(QTest::qWaitForWindowExposed(&window));
 
@@ -64,6 +65,7 @@ void TestThemes::saveButtonIsPaintedWithTheAccent()
 void TestThemes::errorStatusGetsErrorState()
 {
     BaseWindow window;
+    window.init();
     window.showError("bad");
     QCOMPARE(window.findChild<QLabel *>("statusLabel")->property("state").toString(), QString("error"));
     window.showSaved("/tmp/p.json");

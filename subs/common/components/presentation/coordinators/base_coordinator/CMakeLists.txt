@@ -1,8 +1,8 @@
 ca_add_library(base_coordinator
     SOURCES
-        basecoordinator.cpp
+        base_coordinator.cpp
     HEADERS
-        basecoordinator.h
+        base_coordinator.h
     DEPS
         basewindow_lib
         person_controller

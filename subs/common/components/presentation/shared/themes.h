@@ -1,5 +1,5 @@
-#ifndef PRESENTATION_THEMES_H
-#define PRESENTATION_THEMES_H
+#ifndef THEMES_H
+#define THEMES_H
 
 #include <QColor>
 #include <QString>
@@ -43,4 +43,4 @@ void apply(QApplication &app, const QString &subprojectName);
 
 } // namespace presentation::themes
 
-#endif // PRESENTATION_THEMES_H
+#endif // THEMES_H

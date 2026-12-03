@@ -1,10 +1,10 @@
 ca_add_library(basewindow_lib
     SOURCES
-        basewindow.cpp
+        base_window.cpp
     HEADERS
-        basewindow.h
+        base_window.h
     UI
-        basewindow.ui
+        base_window.ui
     DEPS
         QtLib
 )

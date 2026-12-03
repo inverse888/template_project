@@ -1,8 +1,8 @@
 ca_add_library(basebootstrap_lib
     SOURCES
-        basebootstrap.cpp
+        base_bootstrap.cpp
     HEADERS
-        basebootstrap.h
+        base_bootstrap.h
     DEPS
         basecomposition_lib
         presentation_themes

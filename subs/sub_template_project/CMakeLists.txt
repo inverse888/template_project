@@ -8,7 +8,7 @@ configure_file(subproject_config.h.in
 
 ca_add_executable(${SUBPROJECT_TARGET}
     SOURCES
-        main.cpp
+        ${BOOTSTRAP_APP_MAIN}
     INCLUDE_DIRS
         ${CMAKE_CURRENT_BINARY_DIR}
     DEPS

@@ -1,4 +1,4 @@
-ca_add_test(tst_themes_check_one
+ca_add_test(tst_themes
     SOURCES
         tst_themes.cpp
     DEPS

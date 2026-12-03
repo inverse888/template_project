@@ -1,8 +1,8 @@
 ca_add_library(basecomposition_lib
     SOURCES
-        basecomposition.cpp
+        base_composition.cpp
     HEADERS
-        basecomposition.h
+        base_composition.h
     DEPS
         base_coordinator
         storage_adapters

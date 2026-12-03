@@ -1,6 +1,6 @@
-ca_add_test(tst_basebootstrap_check_one
+ca_add_test(tst_base_bootstrap
     SOURCES
-        tst_basebootstrap.cpp
+        tst_base_bootstrap.cpp
     DEPS
         basebootstrap_lib
 )
