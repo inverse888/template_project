@@ -1,5 +1,5 @@
 #[=======================================================================[.rst:
-Packaging
+packaging
 ---------
 
 CPack packaging of the project in three parts:
@@ -79,7 +79,8 @@ function(packaging_add_application)
             message(WARNING "windeployqt not found: Qt DLLs will not be packaged")
         endif()
     elseif(UNIX AND NOT APPLE)
-        set(DESKTOP_NAME "${ARG_DISPLAY_NAME}")
+        string(REGEX REPLACE "[\r\n]" " " DESKTOP_NAME "${ARG_DISPLAY_NAME}")
+        string(REPLACE "\\" "\\\\" DESKTOP_NAME "${DESKTOP_NAME}")
         set(DESKTOP_EXEC "${ARG_TARGET}")
         configure_file("${PACKAGING_TEMPLATES_DIR}/DEB/application.desktop.in"
             "${CMAKE_CURRENT_BINARY_DIR}/${ARG_TARGET}.desktop" @ONLY)
@@ -115,6 +116,13 @@ function(_packaging_write_ifw_script OUT_FILE)
     set(_operations "")
     foreach(_app IN LISTS _apps)
         get_property(_name GLOBAL PROPERTY PACKAGING_DISPLAY_NAME_${_app})
+        string(REGEX REPLACE "[<>:\"/\\|?*]" "_" _name "${_name}")
+        string(REGEX REPLACE "[\r\n\t]" " " _name "${_name}")
+        string(STRIP "${_name}" _name)
+        string(REGEX REPLACE "[. ]+$" "" _name "${_name}")
+        if(_name STREQUAL "")
+            set(_name "${_app}")
+        endif()
         foreach(_dir "@DesktopDir@" "@StartMenuDir@")
             string(APPEND _operations
                 "        component.addOperation(\"CreateShortcut\", "

@@ -1,3 +1,5 @@
+cmake_minimum_required(VERSION 3.23)
+
 foreach(_lib QtLib QtLibTest)
     get_target_property(_type ${_lib} TYPE)
     get_target_property(_sources ${_lib} INTERFACE_SOURCES)

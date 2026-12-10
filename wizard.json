@@ -4,10 +4,10 @@
     "supportedProjectTypes": [
         "CMakeProjectManager.CMakeProject"
     ],
-    "id": "Z.TemplateProjectV5",
+    "id": "Z.TemplateProjectV7",
     "category": "F.RTU",
-    "trDescription": "template_project_v5: Qt Widgets + CMake, чистая архитектура (domain / application / adapters / infrastructure / presentation), подпроекты sender и receiver.",
-    "trDisplayName": "template_project_v5",
+    "trDescription": "template_project_v7: Qt Widgets + CMake, чистая архитектура (domain / application / adapters / infrastructure / presentation), подпроекты sender и receiver.",
+    "trDisplayName": "template_project_v7",
     "trDisplayCategory": "RTU MIREA",
     "icon": "",
     "enabled": true,
@@ -136,17 +136,17 @@
                     "openInEditor": true
                 },
                 {"source": "cmake/CMakeLists.txt"},
-                {"source": "cmake/modules/CMakeExtensions.cmake", "isBinary": true},
-                {"source": "cmake/modules/CleanArchitecture.cmake", "isBinary": true},
-                {"source": "cmake/modules/CAAddLibrary.cmake", "isBinary": true},
-                {"source": "cmake/modules/CAAddInterface.cmake", "isBinary": true},
-                {"source": "cmake/modules/CAAddExecutable.cmake", "isBinary": true},
-                {"source": "cmake/modules/CAAddTest.cmake", "isBinary": true},
-                {"source": "cmake/modules/CACommon.cmake", "isBinary": true},
-                {"source": "cmake/modules/ProjectSettings.cmake", "isBinary": true},
-                {"source": "cmake/modules/ProjectFinalize.cmake", "isBinary": true},
-                {"source": "cmake/modules/Documentation.cmake"},
-                {"source": "cmake/modules/Packaging.cmake", "isBinary": true},
+                {"source": "cmake/modules/cmake_extensions.cmake", "isBinary": true},
+                {"source": "cmake/modules/clean_architecture.cmake", "isBinary": true},
+                {"source": "cmake/modules/ca_add_library.cmake", "isBinary": true},
+                {"source": "cmake/modules/ca_add_interface.cmake", "isBinary": true},
+                {"source": "cmake/modules/ca_add_executable.cmake", "isBinary": true},
+                {"source": "cmake/modules/ca_add_test.cmake", "isBinary": true},
+                {"source": "cmake/modules/ca_common.cmake", "isBinary": true},
+                {"source": "cmake/modules/project_settings.cmake", "isBinary": true},
+                {"source": "cmake/modules/project_finalize.cmake", "isBinary": true},
+                {"source": "cmake/modules/documentation.cmake"},
+                {"source": "cmake/modules/packaging.cmake", "isBinary": true},
                 {"source": "cmake/tests/CMakeLists.txt"},
                 {"source": "cmake/tests/scan_current_dir_test.cmake", "isBinary": true},
                 {"source": "cpack/DEB/application.desktop.in"},
@@ -270,8 +270,10 @@
                 {"source": "subs/common/components/presentation/ui/web/CMakeLists.txt"},
                 {"source": "subs/sub_template_project/CMakeLists.txt", "target": "subs/%{Sub1Name}/CMakeLists.txt", "condition": "%{JS: value('GenerateSub1')}"},
                 {"source": "subs/sub_template_project/subproject_config.h.in", "target": "subs/%{Sub1Name}/subproject_config.h.in", "condition": "%{JS: value('GenerateSub1')}"},
+                {"source": "subs/sub_template_project/display_name.txt.in", "target": "subs/%{Sub1Name}/display_name.txt", "condition": "%{JS: value('GenerateSub1')}", "options": [{"key": "SubprojectDisplayName", "value": "%{JS: value('Sub1Desktop') ? value('Sub1Desktop') : value('Sub1Name')}"}]},
                 {"source": "subs/sub_template_project/CMakeLists.txt", "target": "subs/%{Sub2Name}/CMakeLists.txt", "condition": "%{JS: value('GenerateSub2')}"},
-                {"source": "subs/sub_template_project/subproject_config.h.in", "target": "subs/%{Sub2Name}/subproject_config.h.in", "condition": "%{JS: value('GenerateSub2')}"}
+                {"source": "subs/sub_template_project/subproject_config.h.in", "target": "subs/%{Sub2Name}/subproject_config.h.in", "condition": "%{JS: value('GenerateSub2')}"},
+                {"source": "subs/sub_template_project/display_name.txt.in", "target": "subs/%{Sub2Name}/display_name.txt", "condition": "%{JS: value('GenerateSub2')}", "options": [{"key": "SubprojectDisplayName", "value": "%{JS: value('Sub2Desktop') ? value('Sub2Desktop') : value('Sub2Name')}"}]}
             ]
         }
     ]

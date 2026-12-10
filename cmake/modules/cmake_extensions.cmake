@@ -1,6 +1,6 @@
 #[=======================================================================[.rst:
-CMakeExtensions
----------------
+cmake_extensions
+----------------
 
 Helper functions of the project: automatic connection of subdirectories
 and the ``help_project`` target.

@@ -1,8 +1,8 @@
 #[=======================================================================[.rst:
-CAAddExecutable
----------------
+ca_add_executable
+-----------------
 
-Rules shared by all ``ca_add_*`` functions are in :doc:`CleanArchitecture`.
+Rules shared by all ``ca_add_*`` functions are in ``clean_architecture``.
 
 .. cmake:command:: ca_add_executable
 
@@ -18,7 +18,7 @@ Rules shared by all ``ca_add_*`` functions are in :doc:`CleanArchitecture`.
 
 include_guard(GLOBAL)
 
-include(CACommon)
+include(ca_common)
 
 function(ca_add_executable name)
     cmake_parse_arguments(ARG "WIN32" ""
@@ -35,7 +35,9 @@ function(ca_add_executable name)
     else()
         add_executable(${name} ${_files})
     endif()
-    target_include_directories(${name} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" ${ARG_INCLUDE_DIRS})
+    if(ARG_INCLUDE_DIRS)
+        target_include_directories(${name} PRIVATE ${ARG_INCLUDE_DIRS})
+    endif()
     target_compile_features(${name} PRIVATE cxx_std_17)
     if(ARG_DEPS)
         target_link_libraries(${name} PRIVATE ${ARG_DEPS})

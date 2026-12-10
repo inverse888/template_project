@@ -1,3 +1,5 @@
+cmake_minimum_required(VERSION 3.23)
+
 add_test(NAME scan_current_dir
     COMMAND ${CMAKE_COMMAND}
         -DMODULE_DIR=${PROJECT_SOURCE_DIR}/cmake/modules

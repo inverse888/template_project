@@ -25,7 +25,7 @@ file(WRITE "${_src}/CMakeLists.txt" [=[
 cmake_minimum_required(VERSION 3.20)
 project(scan_fixture NONE)
 list(APPEND CMAKE_MODULE_PATH "@MODULE_DIR@")
-include(CMakeExtensions)
+include(cmake_extensions)
 scan_current_dir()
 get_property(_visited GLOBAL PROPERTY SCAN_VISITED)
 message(STATUS "VISITED=${_visited}")

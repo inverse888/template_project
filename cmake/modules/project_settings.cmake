@@ -1,6 +1,5 @@
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
 add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/utf-8>")
 
@@ -18,7 +17,7 @@ endif()
 set(BOOTSTRAP_APP_MAIN
     "${CMAKE_SOURCE_DIR}/subs/common/components/infrastructure/bootstrap/basebootstrap/app/main.cpp")
 
-include(CMakeExtensions)
-include(CleanArchitecture)
-include(Documentation)
-include(Packaging)
+include(cmake_extensions)
+include(clean_architecture)
+include(documentation)
+include(packaging)

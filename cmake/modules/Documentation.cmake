@@ -1,5 +1,5 @@
 #[=======================================================================[.rst:
-Documentation
+documentation
 -------------
 
 Builds the project documentation: Doxygen for the C++ code and Sphinx for

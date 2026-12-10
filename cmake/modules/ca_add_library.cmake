@@ -1,8 +1,8 @@
 #[=======================================================================[.rst:
-CAAddLibrary
-------------
+ca_add_library
+--------------
 
-Rules shared by all ``ca_add_*`` functions are in :doc:`CleanArchitecture`.
+Rules shared by all ``ca_add_*`` functions are in ``clean_architecture``.
 
 .. cmake:command:: ca_add_library
 
@@ -16,12 +16,12 @@ Rules shared by all ``ca_add_*`` functions are in :doc:`CleanArchitecture`.
 
   Creates a library (``STATIC`` by default). ``DEPS`` are linked ``PUBLIC``,
   ``PRIVATE_DEPS`` ``PRIVATE``, ``DEFINITIONS`` are ``PRIVATE``.
-  ``INCLUDE_DIRS`` are added ``PUBLIC`` beside the current folder.
+  ``INCLUDE_DIRS`` (for generated headers) are added ``PUBLIC``.
 #]=======================================================================]
 
 include_guard(GLOBAL)
 
-include(CACommon)
+include(ca_common)
 
 function(ca_add_library name)
     cmake_parse_arguments(ARG "STATIC;SHARED;OBJECT" ""
@@ -45,7 +45,14 @@ function(ca_add_library name)
     endif()
 
     add_library(${name} ${_type} ${_files})
-    target_include_directories(${name} PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}" ${ARG_INCLUDE_DIRS})
+    if(ARG_HEADERS)
+        target_sources(${name} PUBLIC FILE_SET HEADERS
+            BASE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}"
+            FILES ${ARG_HEADERS})
+    endif()
+    if(ARG_INCLUDE_DIRS)
+        target_include_directories(${name} PUBLIC ${ARG_INCLUDE_DIRS})
+    endif()
     target_compile_features(${name} PUBLIC cxx_std_17)
     if(ARG_DEPS)
         target_link_libraries(${name} PUBLIC ${ARG_DEPS})

@@ -1,20 +1,20 @@
 CMake-модули
 ============
 
-.. cmake-module:: ../../../../../cmake/modules/CMakeExtensions.cmake
+.. cmake-module:: ../../../../../cmake/modules/cmake_extensions.cmake
 
-.. cmake-module:: ../../../../../cmake/modules/CleanArchitecture.cmake
+.. cmake-module:: ../../../../../cmake/modules/clean_architecture.cmake
 
-.. cmake-module:: ../../../../../cmake/modules/CAAddLibrary.cmake
+.. cmake-module:: ../../../../../cmake/modules/ca_add_library.cmake
 
-.. cmake-module:: ../../../../../cmake/modules/CAAddInterface.cmake
+.. cmake-module:: ../../../../../cmake/modules/ca_add_interface.cmake
 
-.. cmake-module:: ../../../../../cmake/modules/CAAddExecutable.cmake
+.. cmake-module:: ../../../../../cmake/modules/ca_add_executable.cmake
 
-.. cmake-module:: ../../../../../cmake/modules/CAAddTest.cmake
+.. cmake-module:: ../../../../../cmake/modules/ca_add_test.cmake
 
-.. cmake-module:: ../../../../../cmake/modules/CACommon.cmake
+.. cmake-module:: ../../../../../cmake/modules/ca_common.cmake
 
-.. cmake-module:: ../../../../../cmake/modules/Documentation.cmake
+.. cmake-module:: ../../../../../cmake/modules/documentation.cmake
 
-.. cmake-module:: ../../../../../cmake/modules/Packaging.cmake
+.. cmake-module:: ../../../../../cmake/modules/packaging.cmake
