@@ -1,5 +1,5 @@
 #[=======================================================================[.rst:
-packaging
+Packaging
 ---------
 
 CPack packaging of the project in three parts:

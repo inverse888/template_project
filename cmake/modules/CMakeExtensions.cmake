@@ -1,6 +1,6 @@
 #[=======================================================================[.rst:
-cmake_extensions
-----------------
+CMakeExtensions
+---------------
 
 Helper functions of the project: automatic connection of subdirectories
 and the ``help_project`` target.
@@ -117,4 +117,8 @@ function(help_add_target)
         COMMENT "Project help"
         VERBATIM
     )
+    if(BUILD_TESTING)
+        add_test(NAME help_project
+            COMMAND ${CMAKE_COMMAND} --build ${CMAKE_BINARY_DIR} --target help_project)
+    endif()
 endfunction()

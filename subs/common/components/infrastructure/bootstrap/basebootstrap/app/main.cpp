@@ -1,7 +1,6 @@
 #include <QApplication>
 
 #include "base_bootstrap.h"
-#include "subproject_config.h"
 
 int main(int argc, char *argv[])
 {

@@ -1,6 +1,6 @@
 #[=======================================================================[.rst:
-ca_common
----------
+CACommon
+--------
 
 Internal helpers of the ``ca_add_*`` functions: argument checks, Qt automatic
 tools and the estimate of the longest build path.

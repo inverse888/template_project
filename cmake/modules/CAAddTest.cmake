@@ -1,8 +1,8 @@
 #[=======================================================================[.rst:
-ca_add_test
------------
+CAAddTest
+---------
 
-Rules shared by all ``ca_add_*`` functions are in ``clean_architecture``.
+Rules shared by all ``ca_add_*`` functions are in ``CleanArchitecture``.
 
 .. cmake:command:: ca_add_test
 
@@ -18,7 +18,7 @@ Rules shared by all ``ca_add_*`` functions are in ``clean_architecture``.
 
 include_guard(GLOBAL)
 
-include(ca_common)
+include(CACommon)
 
 function(ca_add_test name)
     cmake_parse_arguments(ARG "" ""

@@ -1,12 +1,13 @@
 cmake_minimum_required(VERSION 3.23)
 
-get_filename_component(_project_folder "${CMAKE_CURRENT_SOURCE_DIR}" NAME)
-string(MAKE_C_IDENTIFIER "${_project_folder}" _project_name)
-project(${_project_name} VERSION 1.0.0 LANGUAGES CXX)
+cmake_path(GET CMAKE_CURRENT_SOURCE_DIR FILENAME PROJECT_FOLDER)
+project(${PROJECT_FOLDER} VERSION 1.0.0 LANGUAGES CXX)
 
-list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake/modules")
-include(project_settings)
+include("${CMAKE_CURRENT_LIST_DIR}/cmake/modules/ProjectSettings.cmake")
 
 add_subdirectory(subs)
+add_subdirectory(cmake)
 
-include(project_finalize)
+docs_add_target()
+packaging_setup()
+help_add_target()

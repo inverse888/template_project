@@ -1,3 +1,5 @@
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_LIST_DIR}")
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
@@ -17,7 +19,9 @@ endif()
 set(BOOTSTRAP_APP_MAIN
     "${CMAKE_SOURCE_DIR}/subs/common/components/infrastructure/bootstrap/basebootstrap/app/main.cpp")
 
-include(cmake_extensions)
-include(clean_architecture)
-include(documentation)
-include(packaging)
+include(CMakeExtensions)
+include(CleanArchitecture)
+include(Documentation)
+include(Packaging)
+
+cmake_language(DEFER CALL ca_check_path_length)

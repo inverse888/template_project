@@ -1,5 +1,5 @@
 #[=======================================================================[.rst:
-documentation
+Documentation
 -------------
 
 Builds the project documentation: Doxygen for the C++ code and Sphinx for
@@ -34,9 +34,9 @@ Targets of one scope: ``<prefix>_doxygen`` (HTML + XML), ``<prefix>_sphinx``
 
     docs_add_target()
 
-  Adds ``docs_doxygen``, ``docs_sphinx`` and ``docs`` for the whole project.
-  ``docs`` is part of the normal build. Enabled from the root
-  ``CMakeLists.txt`` by ``-DBUILD_DOCS=ON``.
+  Adds ``docs_doxygen``, ``docs_sphinx`` and ``docs`` for the whole project
+  and puts the documentation into the package. ``docs`` is part of the normal
+  build. Does nothing when ``BUILD_DOCS`` is ``OFF`` (``-DBUILD_DOCS=ON``).
 
 .. cmake:command:: docs_add_subproject
 
@@ -132,6 +132,9 @@ function(_docs_add_scope)
 endfunction()
 
 function(docs_add_target)
+    if(NOT BUILD_DOCS)
+        return()
+    endif()
     _docs_add_scope(
         PREFIX docs
         OUT "${DOCS_OUTPUT_DIR}"
@@ -141,6 +144,7 @@ function(docs_add_target)
             "${DOCS_INPUT_DIR}/doxygen/doxs"
     )
     add_custom_target(docs ALL DEPENDS docs_sphinx)
+    packaging_add_documentation()
 endfunction()
 
 function(docs_add_subproject)

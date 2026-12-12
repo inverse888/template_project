@@ -1,6 +1,6 @@
 #[=======================================================================[.rst:
-clean_architecture
-------------------
+CleanArchitecture
+-----------------
 
 Helper functions that create the targets of the project in one call: sources,
 headers, Qt forms and resources, include directories, dependencies and the
@@ -36,15 +36,15 @@ Rules shared by all functions:
   the configuration with an error.
 
 The functions live in separate modules, one per function:
-``ca_add_library``, ``ca_add_interface``, ``ca_add_executable``, ``ca_add_test``
-and ``ca_common`` with the shared helpers. ``include(clean_architecture)``
+``CAAddLibrary``, ``CAAddInterface``, ``CAAddExecutable``, ``CAAddTest``
+and ``CACommon`` with the shared helpers. ``include(CleanArchitecture)``
 loads all of them.
 #]=======================================================================]
 
 include_guard(GLOBAL)
 
-include(ca_common)
-include(ca_add_library)
-include(ca_add_interface)
-include(ca_add_executable)
-include(ca_add_test)
+include(CACommon)
+include(CAAddLibrary)
+include(CAAddInterface)
+include(CAAddExecutable)
+include(CAAddTest)
